@@ -43,6 +43,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('announcements', Admin\AnnouncementController::class)->except('show');
         Route::patch('announcements/{announcement}/toggle', [Admin\AnnouncementController::class, 'toggle'])->name('announcements.toggle');
 
+        // Popup promosi webstore (gambar / video + musik latar)
+        Route::resource('popups', Admin\PromoPopupController::class)->except('show');
+        Route::patch('popups/{popup}/toggle', [Admin\PromoPopupController::class, 'toggle'])->name('popups.toggle');
+
         // Receipt: video resep yang tampil di posisi Special Promotion beranda
         Route::resource('recipes', Admin\RecipeController::class)->except('show');
         Route::patch('recipes/{recipe}/toggle', [Admin\RecipeController::class, 'toggle'])->name('recipes.toggle');

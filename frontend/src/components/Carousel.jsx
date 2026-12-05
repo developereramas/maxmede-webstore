@@ -3,6 +3,11 @@ import { ChevronLeft, ChevronRight } from './icons'
 
 const DRAG_THRESHOLD = 6 // px gerakan minimum sebelum dianggap drag (bukan klik)
 
+// Kartu salinan tetap bisa di-hover & diklik mouse, tapi dilewati saat navigasi keyboard
+const unfocusable = (el) => {
+  el?.querySelectorAll('a, button, input, select, textarea, [tabindex]').forEach((x) => x.setAttribute('tabindex', '-1'))
+}
+
 function usePerView(perViewFor) {
   const [perView, setPerView] = useState(() => perViewFor(window.innerWidth))
   useEffect(() => {
@@ -187,8 +192,10 @@ export default function Carousel({ items: data, perViewFor, renderItem, getKey =
           {items.map((item, i) => {
             const clone = sliding && (i < perView || i >= perView + n)
             return (
-              // Salinan hanya untuk animasi: disembunyikan dari pembaca layar & tidak bisa difokus
-              <div className="ws-cat-slide" style={{ flexBasis: `${100 / perView}%` }} key={`${getKey(item)}-${i}`} aria-hidden={clone || undefined} inert={clone || undefined}>
+              // Salinan hanya untuk animasi: disembunyikan dari pembaca layar & tidak bisa difokus lewat Tab.
+              // Sengaja TIDAK memakai `inert`: elemen inert tidak menerima pointer, sehingga hover/klik
+              // pada salinan yang sedang tampil di layar tidak berfungsi.
+              <div className="ws-cat-slide" style={{ flexBasis: `${100 / perView}%` }} key={`${getKey(item)}-${i}`} aria-hidden={clone || undefined} ref={clone ? unfocusable : undefined}>
                 {renderItem(item)}
               </div>
             )

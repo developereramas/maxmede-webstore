@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "sync:popup-effect": "node -e \"require('fs').copyFileSync('src/lib/popupEffect.js','../backend/public/admin-assets/js/popup-effect.js')\""
   },
   "dependencies": {
     "react": "^19.3.1",

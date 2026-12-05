@@ -4,6 +4,8 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import MobileMenu from './components/MobileMenu'
 import RequireAuth from './components/RequireAuth'
+import WhatsAppChat from './components/WhatsAppChat'
+import PromoPopup from './components/PromoPopup'
 import Home from './pages/Home'
 import Shop from './pages/Shop'
 import FlashSalePage from './pages/FlashSale'
@@ -35,6 +37,8 @@ function Layout() {
       <button className="theme-option ws-tap-top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Ke atas">
         <i className="fa-solid fa-angles-up" />
       </button>
+      <WhatsAppChat />
+      <PromoPopup />
     </>
   )
 }

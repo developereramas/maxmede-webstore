@@ -8,6 +8,7 @@
         ['Brand', 'ri-price-tag-3-line', [['Daftar Brand', 'admin.brands.index'], ['Tambah Brand', 'admin.brands.create']], 'admin.brands.*', false],
         ['Banner Slider', 'ri-image-2-line', [['Main Slider', 'admin.banners.index', ['type' => 'main']], ['Special Promotion', 'admin.banners.index', ['type' => 'promo']]], 'admin.banners.*', false],
         ['Pesan Promosi', 'ri-megaphone-line', [['Daftar Pesan', 'admin.announcements.index'], ['Tambah Pesan', 'admin.announcements.create']], 'admin.announcements.*', false],
+        ['Popup Promosi', 'ri-window-line', [['Daftar Popup', 'admin.popups.index'], ['Tambah Popup', 'admin.popups.create']], 'admin.popups.*', false],
         ['Receipt', 'ri-movie-2-line', [['Daftar Video Resep', 'admin.recipes.index'], ['Tambah Video Resep', 'admin.recipes.create']], 'admin.recipes.*', false],
         ['Flash Sale', 'ri-flashlight-line', [['Daftar Flash Sale', 'admin.flash-sales.index'], ['Buat Flash Sale', 'admin.flash-sales.create']], 'admin.flash-sales.*', false],
         ['Pesanan', 'ri-archive-line', 'admin.orders.index', 'admin.orders.*', false],
