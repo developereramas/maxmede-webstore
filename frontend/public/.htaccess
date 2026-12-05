@@ -1,0 +1,7 @@
+# Fallback SPA: semua URL yang bukan file diarahkan ke index.html (React Router)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule . index.html [L]
+</IfModule>

@@ -1,0 +1,21 @@
+# Template mentah (bukan bagian aplikasi)
+/template-fastkart/
+
+# Rahasia & konfigurasi lokal
+.env
+.env.*
+!.env.example
+
+# Dependensi & hasil build
+node_modules/
+vendor/
+frontend/dist/
+
+# Upload pengguna (gambar produk, avatar, dll.) tidak disimpan di git
+backend/storage/app/public/*
+!backend/storage/app/public/.gitignore
+
+# Lain-lain
+*.log
+.DS_Store
+Thumbs.db

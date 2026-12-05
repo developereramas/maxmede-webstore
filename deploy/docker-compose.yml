@@ -1,0 +1,30 @@
+services:
+  app:
+    build: .
+    image: maxmede-app:local
+    container_name: maxmede-app
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./backend:/var/www/backend
+      - ./frontend:/var/www/frontend:ro
+    labels:
+      - traefik.enable=true
+      - traefik.http.middlewares.maxmede-gzip.compress=true
+      - traefik.http.middlewares.maxmede-www.redirectregex.regex=^https?://www\.maxmede\.com/(.*)
+      - traefik.http.middlewares.maxmede-www.redirectregex.replacement=https://maxmede.com/$${1}
+      - traefik.http.middlewares.maxmede-www.redirectregex.permanent=true
+      # Webstore
+      - traefik.http.routers.maxmede-web.rule=Host(`maxmede.com`) || Host(`www.maxmede.com`)
+      - traefik.http.routers.maxmede-web.entrypoints=websecure
+      - traefik.http.routers.maxmede-web.tls.certresolver=letsencrypt
+      - traefik.http.routers.maxmede-web.middlewares=maxmede-www,maxmede-gzip
+      - traefik.http.routers.maxmede-web.service=maxmede-web
+      - traefik.http.services.maxmede-web.loadbalancer.server.port=8083
+      # Admin + API
+      - traefik.http.routers.maxmede-admin.rule=Host(`admin.maxmede.com`)
+      - traefik.http.routers.maxmede-admin.entrypoints=websecure
+      - traefik.http.routers.maxmede-admin.tls.certresolver=letsencrypt
+      - traefik.http.routers.maxmede-admin.middlewares=maxmede-gzip
+      - traefik.http.routers.maxmede-admin.service=maxmede-admin
+      - traefik.http.services.maxmede-admin.loadbalancer.server.port=8084
