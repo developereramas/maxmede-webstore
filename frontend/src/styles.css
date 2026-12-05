@@ -47,8 +47,101 @@
 .ws-toast { margin: 0; animation: ws-fade .25s ease-out; }
 @keyframes ws-fade { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 
-.ws-tap-top { position: fixed; right: 20px; bottom: 80px; z-index: 50; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--theme-color); color: #fff; }
-@media (min-width: 768px) { .ws-tap-top { bottom: 30px; } }
+/* Tombol ke atas berada di atas bubble WhatsApp */
+.ws-tap-top { position: fixed; right: 22px; bottom: 146px; z-index: 50; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--theme-color); color: #fff; }
+@media (min-width: 768px) { .ws-tap-top { bottom: 98px; } }
+
+/* ===== Popup promosi (gambar / video + musik) ===== */
+.ws-popup {
+  position: fixed; inset: 0; z-index: 1100; display: flex; align-items: center; justify-content: center; padding: 20px;
+  background: rgba(20, 19, 8, .72); animation: ws-popup-fade .25s ease-out;
+}
+.ws-popup-box {
+  position: relative; width: min(520px, 100%); max-height: calc(100vh - 40px); display: flex; flex-direction: column;
+  background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, .4);
+  animation: ws-popup-in .3s cubic-bezier(.2, .9, .3, 1.2);
+}
+.ws-popup-effect { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+@keyframes ws-popup-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ws-popup-in { from { opacity: 0; transform: scale(.9) translateY(12px); } to { opacity: 1; transform: none; } }
+.ws-popup-title { margin: 0; padding: 14px 56px 12px 18px; font-size: 18px; font-weight: 700; color: #4b481d; }
+.ws-popup-media { display: block; width: 100%; padding: 0; border: 0; background: #1d1c0c; min-height: 0; flex: 1 1 auto; }
+.ws-popup-media.is-link { cursor: pointer; }
+.ws-popup-media img, .ws-popup-media video { display: block; width: 100%; max-height: calc(100vh - 140px); object-fit: contain; background: #1d1c0c; }
+.ws-popup-cta {
+  display: flex; align-items: center; justify-content: center; gap: 8px; margin: 12px; padding: 12px; border: 0;
+  border-radius: 10px; background: #4b481d; color: #fff; font-weight: 700; font-size: 15px; transition: background-color .2s;
+}
+.ws-popup-cta:hover { background: #3a3816; }
+.ws-popup-btn {
+  position: absolute; top: 10px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 0; padding: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 17px;
+  background: rgba(255, 255, 255, .92); color: #4b481d; box-shadow: 0 3px 10px rgba(0, 0, 0, .25); transition: transform .15s, background-color .2s;
+}
+.ws-popup-btn:hover { transform: scale(1.08); background: #fff; }
+.ws-popup-close { right: 10px; }
+.ws-popup-sound { left: 10px; }
+.ws-popup-sound.is-off { background: #d2ae5b; color: #fff; animation: ws-popup-nudge 1.8s ease-in-out infinite; }
+@keyframes ws-popup-nudge { 0%, 100% { box-shadow: 0 0 0 0 rgba(210, 174, 91, .7); } 50% { box-shadow: 0 0 0 9px rgba(210, 174, 91, 0); } }
+@media (prefers-reduced-motion: reduce) { .ws-popup, .ws-popup-box, .ws-popup-sound.is-off { animation: none; } }
+@media (max-width: 575px) {
+  .ws-popup { padding: 14px; }
+  .ws-popup-media img, .ws-popup-media video { max-height: calc(100vh - 130px); }
+}
+
+/* ===== Bubble chat WhatsApp (Jomax Virtual Assistant) ===== */
+.ws-wa { position: fixed; right: 16px; bottom: 76px; z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+@media (min-width: 768px) { .ws-wa { right: 20px; bottom: 24px; } }
+.ws-wa-btn { display: flex; align-items: center; gap: 10px; border: 0; padding: 0; background: none; cursor: pointer; }
+.ws-wa-label {
+  background: #fff; color: #222; font-weight: 600; font-size: 14px; padding: 9px 14px; border-radius: 22px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .14); white-space: nowrap; position: relative;
+}
+.ws-wa-label::after { /* ekor bubble */
+  content: ''; position: absolute; right: -6px; top: 50%; transform: translateY(-50%) rotate(45deg);
+  width: 12px; height: 12px; background: #fff; border-radius: 2px;
+}
+.ws-wa-icon {
+  width: 56px; height: 56px; border-radius: 50%; background: #25d366; color: #fff; flex: 0 0 auto;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(37, 211, 102, .45);
+  transition: transform .2s, background-color .2s; position: relative;
+}
+.ws-wa-icon svg { width: 30px; height: 30px; }
+.ws-wa-x { font-size: 30px; line-height: 1; }
+.ws-wa:not(.is-open) .ws-wa-icon::before { /* denyut halus */
+  content: ''; position: absolute; inset: 0; border-radius: 50%; background: #25d366; z-index: -1;
+  animation: ws-wa-pulse 2.4s ease-out infinite;
+}
+@keyframes ws-wa-pulse { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ws-wa-icon::before { animation: none !important; display: none; } }
+@media (any-hover: hover) { .ws-wa-btn:hover .ws-wa-icon { transform: scale(1.07); background: #1ebe5b; } }
+.ws-wa-btn:focus-visible .ws-wa-icon { outline: 3px solid #4b481d; outline-offset: 3px; }
+.ws-wa.is-open .ws-wa-label { display: none; }
+
+.ws-wa-pop {
+  width: 320px; max-width: calc(100vw - 32px); background: #fff; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .2); animation: ws-wa-in .2s ease-out;
+}
+@keyframes ws-wa-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.ws-wa-pop-head { display: flex; align-items: center; gap: 10px; padding: 14px 14px 14px 16px; background: #4b481d; color: #fff; }
+.ws-wa-pop-head strong { display: block; font-size: 15px; }
+.ws-wa-pop-head small { display: block; font-size: 12px; opacity: .8; }
+.ws-wa-avatar { width: 40px; height: 40px; border-radius: 50%; background: #25d366; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.ws-wa-avatar svg { width: 24px; height: 24px; }
+.ws-wa-close { margin-left: auto; border: 0; background: none; color: #fff; font-size: 26px; line-height: 1; padding: 0 4px; cursor: pointer; opacity: .85; }
+.ws-wa-close:hover { opacity: 1; }
+.ws-wa-pop-body { padding: 18px 16px; background: #efeae2; }
+.ws-wa-msg { background: #fff; padding: 10px 12px; border-radius: 0 10px 10px 10px; font-size: 14px; color: #222; line-height: 1.5; box-shadow: 0 1px 1px rgba(0, 0, 0, .08); max-width: 90%; }
+.ws-wa-start {
+  display: flex; align-items: center; justify-content: center; gap: 8px; margin: 12px; padding: 11px;
+  border-radius: 24px; background: #25d366; color: #fff !important; font-weight: 600;
+}
+.ws-wa-start svg { width: 20px; height: 20px; }
+.ws-wa-start:hover { background: #1ebe5b; }
+@media (max-width: 575px) {
+  .ws-wa-label { display: none; }
+  .ws-wa-icon { width: 52px; height: 52px; }
+}
 
 /* Kartu pesanan di akun */
 .ws-order-card { padding: 16px 20px; }

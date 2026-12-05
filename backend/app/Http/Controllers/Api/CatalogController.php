@@ -242,6 +242,14 @@ class CatalogController extends Controller
         return response()->json(['data' => $recipes]);
     }
 
+    /** Popup promosi yang sedang tayang (urutan terkecil), atau null. */
+    public function popup(): JsonResponse
+    {
+        $popup = \App\Models\PromoPopup::live()->ordered()->first();
+
+        return response()->json(['data' => $popup?->toApi()]);
+    }
+
     private function listQuery(): Builder
     {
         return Product::published()->with('category', 'brand')

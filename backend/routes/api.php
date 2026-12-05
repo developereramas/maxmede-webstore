@@ -23,6 +23,7 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
     Route::get('banners', [CatalogController::class, 'banners']);
     Route::get('announcements', [CatalogController::class, 'announcements']);
     Route::get('recipes', [CatalogController::class, 'recipes']);
+    Route::get('popup', [CatalogController::class, 'popup']);
     Route::get('flash-sale', [CatalogController::class, 'flashSale']);
     Route::post('cart/quote', [OrderController::class, 'quote']);
 
